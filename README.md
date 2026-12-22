@@ -10,6 +10,11 @@ I kept meeting people and finding I had left my business cards at home. Hulur ke
 
 ![Hulur on a phone](docs/hulur.png)
 
+## Put it on your home screen
+
+- **iPhone:** in Safari, tap Share, then Add to Home Screen. Do this before saving cards, because iPhone keeps the two separate.
+- **Android:** in Chrome, tap the three dots at the top right, then Add to Home screen, then Install.
+
 ## What it does
 
 - Opens straight to your card, with the QR ready to scan. Works without signal.

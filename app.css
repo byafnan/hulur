@@ -26,6 +26,7 @@ body { font: 400 18px/1.4 "Alegreya Sans", system-ui, sans-serif; color: var(--i
 h1, h2 { line-height: 1.15; text-wrap: balance; }
 h1 { font-size: 32px; font-weight: 800; }
 h2 { font-size: 23px; font-weight: 800; }
+h3 { font-size: 18px; font-weight: 800; line-height: 1.2; }
 button, input, textarea { font: inherit; color: inherit; }
 a { color: var(--brand); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
@@ -97,6 +98,8 @@ a { color: var(--brand); text-underline-offset: 3px; text-decoration-thickness: 
 .card-brief { display: none; }
 .card .card-company { position: absolute; left: 6.5cqw; bottom: 5.6cqw; max-width: 58%; font-size: 5cqw; font-weight: 700; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .card-logo { position: absolute; top: 5.6cqw; right: 5.6cqw; width: 17cqw; height: 17cqw; object-fit: contain; border-radius: 1.6cqw; background: #fff; padding: 1.4cqw; }
+/* A see-through logo is cut out like a sticker, with a thin white edge so dark logos stay readable */
+.card-logo.cutout { padding: 0; border-radius: 0; background: none; filter: drop-shadow(.4cqw 0 #fff) drop-shadow(-.4cqw 0 #fff) drop-shadow(0 .4cqw #fff) drop-shadow(0 -.4cqw #fff); }
 .postmark { position: absolute; top: 2.5cqw; right: -7.3cqw; width: 37cqw; height: 24.7cqw; transform: rotate(-9deg); fill: none; stroke: currentColor; stroke-width: 2.6; opacity: .92; }
 .postmark .pad { fill: var(--paper); }
 .postmark text { fill: currentColor; stroke: none; font-weight: 800; font-family: "Alegreya Sans", sans-serif; }

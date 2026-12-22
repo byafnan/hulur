@@ -35,7 +35,7 @@ const art = {
     return range(5, i => { const s = 54 - i * 11; return `M${x} ${f(y - s * 1.08)}L${x + s} ${y}L${x} ${f(y + s * 1.08)}L${x - s} ${y}Z`; }).join('');
   })).flat(),
   // A thin plaited band, and otherwise paper
-  kosong: () => range(4, i => curve(240, t => [56 + t * (W - 112), H - 132 + 9 * Math.sin(t * TAU * 21 + i * TAU / 4)])),
+  kosong: () => range(4, i => curve(240, t => [56 + t * (W - 112), H - 200 + 9 * Math.sin(t * TAU * 21 + i * TAU / 4)])),
 };
 
 export const DESIGNS = {

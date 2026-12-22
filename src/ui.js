@@ -92,7 +92,7 @@ export function cardEl(card, { stamp } = {}) {
       h('p', { class: 'card-title' }, card.title || ''),
       h('p', { class: 'card-brief' }, [card.title, card.company].filter(Boolean).join(', ') || card.remark || card.phone || hostOf(card.website || card.links[0] || ''))),
     h('p', { class: 'card-company' }, card.company || ''),
-    stamp ? postmark(card.saved) : card.logo && h('img', { class: 'card-logo', src: card.logo, alt: '' }));
+    stamp ? postmark(card.saved) : card.logo && h('img', { class: `card-logo${card.cutout ? ' cutout' : ''}`, src: card.logo, alt: '' }));
 }
 
 export function field(name, { label, value = '', hint, optional = true, onedit, ...attrs }) {

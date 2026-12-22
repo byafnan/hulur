@@ -18,6 +18,7 @@ export function cleanCard(c = {}) {
   card.links = (Array.isArray(c.links) ? c.links : []).map(u => cleanUrl(str(u, 300))).filter(Boolean).slice(0, MAX_LINKS);
   card.remark = str(c.remark, LIMIT.remark);
   card.logo = /^data:image\/(png|jpeg|webp);base64,[\w+/=]+$/.test(c.logo) && c.logo.length < 400_000 ? c.logo : '';
+  card.cutout = !!card.logo && c.cutout === true;
   card.design = DESIGN_IDS.includes(c.design) ? c.design : designFor(card.name);
   card.saved = time(c.saved);
   card.updated = time(c.updated);

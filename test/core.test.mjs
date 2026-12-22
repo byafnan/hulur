@@ -32,6 +32,13 @@ test('a card survives the trip through a real QR code', () => {
   assert.deepEqual(parseScan(scan(toVCard(full))), full);
 });
 
+test('a logo is marked as a cut-out only when there is a logo', () => {
+  const logo = 'data:image/png;base64,AAAA';
+  assert.equal(cleanCard({ name: 'Ali', logo, cutout: true }).cutout, true);
+  assert.equal(cleanCard({ name: 'Ali', logo }).cutout, false);
+  assert.equal(cleanCard({ name: 'Ali', cutout: true }).cutout, false);
+});
+
 test('a name-only card works', () => {
   assert.equal(toVCard({ name: 'Ali', links: [], company: '' }), 'BEGIN:VCARD\r\nVERSION:3.0\r\nN:;Ali;;;\r\nFN:Ali\r\nEND:VCARD\r\n');
   assert.equal(parseScan(scan(toVCard({ name: 'Ali', links: [] }))).name, 'Ali');

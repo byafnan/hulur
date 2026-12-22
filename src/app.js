@@ -13,6 +13,7 @@ let justSaved = '';
 let installPrompt;
 const app = document.getElementById('app');
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const isAndroid = /android/i.test(navigator.userAgent);
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 // Returns false, and changes nothing, if the phone refused to store it.
@@ -115,9 +116,15 @@ async function savePicture(card) {
 function installNote(title = 'installTitle') {
   if (standalone) return null;
   return h('section', { class: 'note' }, h('h2', {}, t(title)),
-    installPrompt ? button(t('installButton'), async () => { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; render(); })
-      : h('p', {}, t(isIos ? 'installIos' : 'installMenu')));
+    installPrompt && installNow(),
+    (isIos || isAndroid || !installPrompt) && h('p', {}, t(isIos ? 'installIos' : isAndroid ? 'installAndroid' : 'installMenu')));
 }
+
+const installNow = () => button(t('installButton'), async () => { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; render(); });
+
+// Both phones are listed even once Hulur is installed, so you can help someone with the other kind.
+const installHelp = () => h('section', {}, h('h2', {}, t('installHelp')), !standalone && installPrompt && installNow(),
+  h('h3', {}, 'iPhone'), h('p', {}, t('installIos')), h('h3', {}, 'Android'), h('p', {}, t('installAndroid')));
 
 function welcome() {
   const sample = { ...cleanCard({ name: t('sampleName'), title: t('sampleTitle'), company: t('sampleCompany') }), design: 'ombak' };
@@ -156,7 +163,7 @@ function peopleSection() {
     h('h2', {}, t('people'), people.length > 0 && h('span', { class: 'count' }, ` ${people.length}`)),
     sinceBackup >= REMIND_AFTER && h('div', { class: 'note slim' }, h('p', {}, t('remind', { n: sinceBackup })), button(t('backupNow'), backUp)),
     people.length > 0 && box, status, list,
-    isIos && state.mine.length > 0 && installNote('installLater'));
+    (isIos || isAndroid) && state.mine.length > 0 && installNote('installLater'));
 }
 
 function render() {
@@ -302,8 +309,11 @@ async function readLogo(file) {
   const img = await createImageBitmap(file);
   const k = Math.min(1, 256 / Math.max(img.width, img.height));
   const canvas = h('canvas', { width: Math.max(1, Math.round(img.width * k)), height: Math.max(1, Math.round(img.height * k)) });
-  canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL('image/png');
+  const c = canvas.getContext('2d');
+  c.drawImage(img, 0, 0, canvas.width, canvas.height);
+  const clear = (x, y) => c.getImageData(x, y, 1, 1).data[3] < 16;
+  const [r, b] = [canvas.width - 1, canvas.height - 1];
+  return { logo: canvas.toDataURL('image/png'), cutout: clear(0, 0) && clear(r, 0) && clear(0, b) && clear(r, b) };
 }
 
 function editCard(original, isMine) {
@@ -353,7 +363,7 @@ function editCard(original, isMine) {
       const [file] = pick.files;
       pick.value = '';
       if (!file) return;
-      try { draft.logo = cleanCard({ logo: await readLogo(file) }).logo; } catch { draft.logo = ''; }
+      try { const read = cleanCard(await readLogo(file)); draft.logo = read.logo; draft.cutout = read.cutout; } catch { draft.logo = ''; }
       if (!draft.logo) toast(t('logoBad'));
       drawLogo();
     } });
@@ -440,7 +450,7 @@ function settings() {
         h('span', { lang: l }, l === 'en' ? 'English' : 'Bahasa Melayu')))),
       h('section', {}, h('h2', {}, t('backup')), h('p', {}, t('backupText')), h('div', { class: 'actions' }, button(t('backupNow'), backUp, { kind: 'primary' }), restoreButton())),
       h('section', {}, h('h2', {}, t('privacy')), h('p', {}, t('privacyText'))),
-      installNote('installLater')];
+      installHelp()];
   }, { returnTo: 'settings' });
 }
 

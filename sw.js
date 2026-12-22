@@ -1,5 +1,5 @@
 // Keeps the whole app on the phone so it opens without signal. Run "npm run stamp" after changing any file.
-const VERSION = 'bcaca0f5c6';
+const VERSION = '008e09154f';
 const FILES = [
   './', 'app.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'src/app.js', 'src/contact.js', 'src/designs.js', 'src/i18n.js', 'src/qr.js', 'src/scan.js', 'src/store.js', 'src/theme.js', 'src/ui.js', 'src/url.js',
